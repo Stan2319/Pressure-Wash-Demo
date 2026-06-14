@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0a1628;
+  --electric: #2d7dd2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Shimmer CTA button ── */
+.shimmer-btn {
+  background: linear-gradient(
+    90deg,
+    #1a5faf 0%,
+    #2d7dd2 20%,
+    #4a94e8 40%,
+    #87bbff 50%,
+    #4a94e8 60%,
+    #2d7dd2 80%,
+    #1a5faf 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 2.8s linear infinite;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.shimmer-btn:hover {
+  box-shadow: 0 0 35px rgba(45, 125, 210, 0.65), 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* ── Dot-grid overlay ── */
+.dot-grid-bg {
+  background-image: radial-gradient(
+    circle,
+    rgba(45, 125, 210, 0.22) 1px,
+    transparent 1px
+  );
+  background-size: 30px 30px;
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0a1628;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d7dd2;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4a94e8;
+}
+
+/* ── Noise texture overlay ── */
+.noise-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 0;
+}
